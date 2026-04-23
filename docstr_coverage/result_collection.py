@@ -177,7 +177,7 @@ class File:
 
     @property
     def status(self) -> FileStatus:
-        return self._status
+        pass
 
     @status.setter
     def status(self, status):
@@ -189,7 +189,7 @@ class File:
         ----------
         status: FileStatus
             The status for this file to record"""
-        self._status = status
+        pass
 
     def count_aggregate(self):
         """Walks through all docstring reports of this file and counts them by state

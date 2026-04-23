@@ -56,37 +56,21 @@ class Badge:
     def path(self) -> str:
         """String: Filepath to which the coverage badge SVG should be saved. If set to a directory,
         "docstr_coverage_badge.svg" will be appended"""
-        return self._path
+        pass
 
     @path.setter
     def path(self, value: str):
-        if os.path.isdir(value):
-            value = os.path.join(value, "docstr_coverage_badge.svg")
-        if not value.endswith(".svg"):
-            value += ".svg"
-        self._path = value
+        pass
 
     @property
     def color(self) -> str:
         """String: Hex color code to use for badge based on :attr:`coverage`"""
-        if self._color is None:
-            for (minimum, color) in COLOR_RANGES:
-                if self.coverage >= minimum:
-                    self._color = COLORS[color]
-                    break
-            else:
-                self._color = COLORS["lightgrey"]
-        return self._color
+        pass
 
     @property
     def badge(self) -> str:
         """String: SVG badge contents"""
-        if self._badge is None:
-            value = "{:.0f}".format(self.coverage)
-            template_path = os.path.join("templates", "flat.svg")
-            template = files(__package__).joinpath(template_path).read_text(encoding="utf-8")
-            self._badge = template.replace("{{ value }}", value).replace("{{ color }}", self.color)
-        return self._badge
+        pass
 
     #################### Core Methods ####################
     def save(self) -> str:

@@ -118,34 +118,7 @@ class Printer(ABC):
             * `0` - Only `total_coverage` value returning.
             * `1` - All fields, except `files_info`.
             * `2` - All fields."""
-        if self.__overall_coverage_stat is None:
-            count: AggregatedCount = self.results.count_aggregate()
-
-            if self.verbosity >= 1:
-
-                self.__overall_coverage_stat = OverallCoverageStat(
-                    found=count.found,
-                    grade=next(
-                        message
-                        for message, grade_threshold in _GRADES
-                        if grade_threshold <= count.coverage()
-                    ),
-                    is_skip_class_def=self.ignore_config.skip_class_def,
-                    is_skip_file_docstring=self.ignore_config.skip_file_docstring,
-                    is_skip_init=self.ignore_config.skip_init,
-                    is_skip_magic=self.ignore_config.skip_magic,
-                    is_skip_private=self.ignore_config.skip_private,
-                    missing=count.missing,
-                    needed=count.needed,
-                    num_empty_files=count.num_empty_files,
-                    num_files=count.num_files,
-                    total_coverage=count.coverage(),
-                )
-
-            else:
-                self.__overall_coverage_stat = count.coverage()
-
-        return self.__overall_coverage_stat
+        pass
 
     @property
     def overall_files_coverage_stat(self) -> Optional[List[FileCoverageStat]]:
@@ -161,64 +134,7 @@ class Printer(ABC):
         -------
         List[FileCoverageStat]
             Coverage info about all checked files."""
-        if self.__overall_files_coverage_stat is None and self.verbosity >= 2:
-            overall_files_coverage_stat: List[FileCoverageStat] = []
-            for file_path, file_info in self.results.files():
-
-                file_path: str
-                file_info: File
-                nodes_without_docstring: Optional[Tuple[str, ...]]
-                is_empty: Optional[bool]
-                nodes_with_docstring: Optional[Tuple[str, ...]]
-                ignored_nodes: Optional[Tuple[IgnoredNode, ...]]
-
-                if self.verbosity >= 3:
-                    nodes_without_docstring = tuple(
-                        expected_docstring.node_identifier
-                        for expected_docstring in file_info._expected_docstrings
-                        if not expected_docstring.has_docstring
-                        and not expected_docstring.ignore_reason
-                    )
-                else:
-                    nodes_without_docstring = None
-
-                if self.verbosity >= 4:
-                    is_empty = file_info.status == FileStatus.EMPTY
-                    nodes_with_docstring = tuple(
-                        expected_docstring.node_identifier
-                        for expected_docstring in file_info._expected_docstrings
-                        if expected_docstring.has_docstring and not expected_docstring.ignore_reason
-                    )
-                    ignored_nodes = tuple(
-                        IgnoredNode(
-                            identifier=expected_docstring.node_identifier,
-                            reason=expected_docstring.ignore_reason,
-                        )
-                        for expected_docstring in file_info._expected_docstrings
-                        if expected_docstring.ignore_reason is not None
-                    )
-                else:
-                    is_empty = None
-                    nodes_with_docstring = None
-                    ignored_nodes = None
-
-                count = file_info.count_aggregate()
-                overall_files_coverage_stat.append(
-                    FileCoverageStat(
-                        coverage=count.coverage(),
-                        found=count.found,
-                        missing=count.missing,
-                        needed=count.needed,
-                        path=file_path,
-                        ignored_nodes=ignored_nodes,
-                        is_empty=is_empty,
-                        nodes_with_docstring=nodes_with_docstring,
-                        nodes_without_docstring=nodes_without_docstring,
-                    )
-                )
-            self.__overall_files_coverage_stat = overall_files_coverage_stat
-
-        return self.__overall_files_coverage_stat
+        pass
 
     @abstractmethod
     def print_to_stdout(self) -> None:

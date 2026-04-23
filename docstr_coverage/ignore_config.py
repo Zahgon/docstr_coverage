@@ -34,46 +34,46 @@ class IgnoreConfig:
         for matching filenames. All remaining arguments in each list are regexes for matching names
         of functions/classes. A node is ignored if it matches the filename regex and at least one
         of the remaining regexes"""
-        return self._ignore_names
+        pass
 
     @property
     def skip_magic(self):
         """If True, skip all magic methods (methods with both leading and trailing double
         underscores), except `__init__` and exclude them from the report"""
-        return self._skip_magic
+        pass
 
     @property
     def skip_file_docstring(self):
         """If True, skip check for a module-level docstring"""
-        return self._skip_file_docstring
+        pass
 
     @property
     def skip_init(self):
         """If True, skip methods named `__init__` and exclude them from the report"""
-        return self._skip_init
+        pass
 
     @property
     def skip_class_def(self):
         """If True, skip class definition docstrings and exclude them from the report. If this is
         True, the class's methods will still be checked"""
-        return self._skip_class_def
+        pass
 
     @property
     def skip_private(self):
         """If True, skip function definitions beginning with a single underscore."""
-        return self._skip_private
+        pass
 
     @property
     def skip_property(self):
         """If True, skip nodes with `@property` decorator."""
-        return self._skip_property
+        pass
 
     @property
     def skip_setter(self):
         """If True, skip nodes with `@setter` decorator."""
-        return self._skip_setter
+        pass
 
     @property
     def skip_deleter(self):
         """If True, skip nodes with `@deleter` decorator."""
-        return self._skip_deleter
+        pass
